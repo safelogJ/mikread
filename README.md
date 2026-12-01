@@ -73,7 +73,7 @@ Don't forget to specify your email in the script.
 :if ( ($lastSmsTime = "startup") || ($newestTime > $lastSmsTime) ) do={
     :local subject ""
     :local bodyStart ""
-    :if ($lastSmsTime = "startup") do={
+    :if ($lastSmsTime = "startup"  && [/system/resource/get uptime] < 20m) do={
         :set subject "MikroTik SMS Alert (First Init)"
         :set bodyStart "SMS already present. Last SMS at "
         :log warning ("SMS Monitor FIRST RUN: New SMS at " . $newestTime)
@@ -136,7 +136,7 @@ Don't forget to specify your email in the script.
     :local subject ""
     :local bodyStart ""
 
-    :if ($lastSmsTime = "startup") do={
+    :if ($lastSmsTime = "startup"  && [/system/resource/get uptime] < 20m) do={
         :log warning ("SMS Monitor FIRST RUN: New SMS at " . $newestTime)
         :set subject "MikroTik SMS Alert (First Init)"
         :set bodyStart "First SMS detected.\r\nTime: "
